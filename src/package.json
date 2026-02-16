@@ -1,0 +1,21 @@
+{
+    "name": "Portfolio Client",
+    "version": "2.0.0",
+    "description": "Root directory for client code of Portfolio",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "imports": {
+        "#Img/*": "./Assets/Imgs/*",
+        "#Components/*": "./Components/*/*.js",
+        "#Context/*": "./Context/*/*.js",
+        "#Pages/*": "./Pages/*/*.js",
+        "#Hooks/*": "./Hooks/*.js",
+        "#Theme": "./Styles/theme.js",
+        "#Blog": "./Blog/Blog.js"
+    }
+}

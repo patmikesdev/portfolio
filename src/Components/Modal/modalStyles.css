@@ -1,0 +1,63 @@
+.modal-content{
+    background-color: transparent; 
+    border: none; 
+}
+
+.modal-footer{
+    border-top: none; 
+}
+.modal-content iframe{
+    border-radius: 20px; 
+    flex-grow: 1; 
+}
+.modalClosureCollapse button{
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius:  0 !important;
+    border: 3px solid var(--dark) !important;
+    border-bottom: none !important;
+    background-color: var(--spark) !important; 
+    color: var(--dark); 
+}
+
+.GameMobile0 iframe{
+    max-width: 400px;
+    overflow: hidden; 
+}
+.GameMobile1 iframe{
+    max-width: 400px;
+}
+.GameTablet1 iframe{
+    max-width: 800px;
+}
+.GameTablet2, .GameMobile2{
+    max-width: inherit !important; 
+}
+.GameMobile2 iframe{
+    max-width: 400px !important; 
+}
+.GameTablet2 iframe{
+    max-width: 650px !important; 
+}
+
+.blurry{
+    filter: brightness(0.8) blur(2px); 
+}
+
+/* changed to add .modal to this rule, was interfering with other outline-light buttons */
+.modal .btn-outline-light {
+    --bs-btn-color: #f8f9fa;
+    --bs-btn-border-color: #f8f9fa;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #f8f9fa;
+    --bs-btn-hover-border-color: #f8f9fa;
+    --bs-btn-focus-shadow-rgb: 248,249,250;
+    border-width: 3px; 
+    border-top-left-radius: 50% 25%;
+    border-bottom-left-radius: 50% 25%;
+    border-top-right-radius: 50% 25%;
+    border-bottom-right-radius: 50% 25%;
+}
+
+/* .modal-dialog{
+    max-width: 100vw !important; 
+} */

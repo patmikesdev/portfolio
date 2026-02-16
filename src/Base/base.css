@@ -1,0 +1,166 @@
+:root{
+    --primary:#e1b420;
+    --primaryText:#ffd652;
+    --dark:#222;
+    --palleteGray:#636262;
+    /* --secondary:#aa814c; */
+    --secondary:#aa904c99;
+    --medium:#cebfa6;
+    --lightish:#dcd5c5;
+    --light:#faf5f0;
+    --darkish: rgba(34, 34, 34, 0.52);
+    --semiDark: rgba(34, 34, 34, 0.87);
+    --transparentDark: #222222e8;
+    --spark: #f8d665;
+    --darkRadialGradient: radial-gradient(#636262, 35%, #222);
+    --darkGradient: linear-gradient(to top right,#636262a6, rgba(34, 34, 34, 0.685));
+    --primaryGradient: linear-gradient(#e1b420, #aa814c); 
+    --cardShadow1: 
+        7px 7px 10px var(--semiDark),
+        -7px 0px 6px -2px var(--semiDark);
+    --bottomGlow: 
+        inset -7px -6px 4px -8px var(--lightish),
+        inset 7px -17px 6px -14px var(--light);
+    --topGlow: 
+        inset -4px 6px 5px -4px var(--light),
+        inset 6px 4px 4px -5px var(--light);
+    --sideGlow:
+        inset 9px 0px 5px -7px var(--light),
+        inset -9px 0px 5px -7px var(--light);
+    --sideGlow2:
+        inset 5px 0px 6px -5px var(--light),
+        inset -5px 0px 6px -5px var(--light);
+}
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh; 
+    background-color: var(--dark);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.hidden{
+    display: none; 
+}
+
+#mainBox>*{
+    flex-shrink: 0; 
+}
+
+.rounded{
+    border-radius: 30px !important; 
+}
+.roundedTop{
+    border-radius: 30px 30px 0 0 !important; 
+}
+.roundedBottom{
+    border-radius: 0 0 30px 30px !important; 
+}
+
+/* FONTS */
+
+.rocky{
+    font-family: 'Rockwell', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+ }
+ .avenir{
+     font-family: 'Avenir Next', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+ }
+ .rubik{
+     font-family: 'Rubik', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+ }
+/* FRUSTRATING, can't use .ttc files in @font-face, .ttc's are collections, need to pull out individual fonts from these collections with something like fontSquirrel*/
+/* @font-face {
+  font-family: 'BodyFont';
+  src: url('fonts/AvenirNextCondensed.ttc') format('truetype');
+} */
+
+/* @font-face {
+  font-family: 'Rubik';
+  src: url('fonts/RubikRegular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Libre';
+  src: url('fonts/DavidLibreRegular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Kufi';
+  src: url('fonts/ReemKufiRegular.ttf') format('truetype');
+} */
+
+/* TEXT COLORS */
+
+ .primary{
+     color: var(--primaryText) !important; 
+ }
+ .spark{
+     color: var(--spark) !important; 
+ }
+
+ .light{
+     color: var(--light) !important; 
+ }
+ 
+ .dark{
+     color: var(--dark) !important; 
+ }
+
+/* BUTTONS */
+
+.btn-primary {
+    --bs-btn-color: var(--dark);
+    --bs-btn-bg: #f1cc23;
+    --bs-btn-border-color: #f1cc23;
+    --bs-btn-hover-color: var(--dark);
+    --bs-btn-hover-bg: var(--spark);
+    --bs-btn-hover-border-color: var(--spark);
+    --bs-btn-focus-shadow-rgb: 49,132,253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--spark);
+    --bs-btn-active-border-color: var(--dark);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #f1cc23;
+    --bs-btn-disabled-border-color: #f1cc23;
+}
+
+.btn-secondary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--darkish);
+    --bs-btn-border-color: var(--darkish);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--semiDark);
+    --bs-btn-hover-border-color: var(--spark);
+    --bs-btn-focus-shadow-rgb: 130,138,145;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--semiDark);
+    --bs-btn-active-border-color: #51585e;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--darkish);
+    --bs-btn-disabled-border-color: var(--darkish);
+}
+
+ /* MISCELLANEOUS */
+
+.clickable:hover{
+    cursor: pointer; 
+}
+
+em{
+    font-style: normal; 
+    color: var(--spark); 
+}
+
+/* for development only */
+.outlineRed{
+    outline: 2px solid tomato; 
+}
+.outlineBlue{
+    outline: 2px solid dodgerblue; 
+}
+.outlineGreen{
+    outline: 2px solid springgreen; 
+}

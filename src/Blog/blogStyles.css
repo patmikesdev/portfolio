@@ -1,0 +1,15 @@
+.blogRow *::-webkit-scrollbar{
+    background-color: var(--semiDark);
+    width: 6px;
+    border-radius: 3px; 
+}
+.blogRow *::-webkit-scrollbar-thumb{
+    background-color: var(--spark);
+    width: 6px; 
+    border-radius: 3px; 
+}
+
+.rating .star:hover{
+    cursor: pointer; 
+}
+

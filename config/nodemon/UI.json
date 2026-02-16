@@ -1,0 +1,15 @@
+{
+    "watch": [
+        "./server/UI/**",
+        "./config/servers/UI_Config.js",
+        "./scripts/webpackDevMW.js",
+        "./scripts/webpackLogger.js",
+        "./scripts/CRA/start.js",
+        "**/webpack.config.js",
+        "./config/client/**",
+        "./config/env/.env",
+        "./config/env/.env.development",
+        "./config/env/.env.production"
+    ],
+    "delay": 1700
+}

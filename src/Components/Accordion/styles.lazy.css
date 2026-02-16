@@ -1,0 +1,157 @@
+/* Proper Layering Effects with things like box-shadow, clickability, etc */
+.backdrop{
+    z-index: 1; 
+}
+.glow{
+    z-index: 2; 
+}
+.clickable{
+    z-index: 3; 
+}
+.bounded{
+    overflow: hidden; 
+}
+/* ---------- */
+
+/* !!! ACCORDION STYLES !!! */
+.accordion{ 
+    border-radius: 30px; 
+    position: relative; 
+    width: 100%; 
+    flex-shrink: 0; 
+    background-color: var(--semiDark);
+    --radius: 30px 30px 0 0; 
+    --radiusBottom: 0 0 30px 30px; 
+    --leftGlow: inset 7px 0px 5px -5px var(--light);
+    --rightGlow: inset -6px 0px 3px -5px var(--lightish);
+    --topGlow: inset 3px 8px 5px -5px var(--light);
+    --bottomGlow: inset 3px -6px 5px -5px var(--light), inset -7px -4px 5px -6px var(--lightish);
+    --rulerGlow: inset 0px -3px 3px -2px var(--lightish);
+    --topRulerGlow: inset 0px 3px 3px -2px var(--lightish);
+}
+
+
+.accordion-button:hover{
+    /* bootstrap sets this to 2, was causing issues */
+    z-index: unset; 
+}
+
+/* Glow Styles */
+.topGlow{
+    box-shadow: var(--topGlow); 
+    height: 3.2rem; 
+    border-radius: var(--radius); 
+}
+
+.bottomGlow{
+    box-shadow: var(--bottomGlow); 
+    height: 3.2rem; 
+    border-radius: var(--radiusBottom); 
+}
+
+/* !!! Canvas Styles !!! */
+#accordionTopCanvas{
+    border-radius: var(--radius); 
+
+}
+
+/* !!! fixed Header Styles */
+#fixedHeader{
+    z-index: 4; 
+    overflow: hidden; 
+    border-radius: var(--radius)
+}
+
+#fixedHeader .glow{
+    height: 60px; 
+    box-shadow: var(--topGlow), inset 4px 0px 5px -2px var(--light), inset -4px 1px 5px -1px var(--lightish); 
+    border-radius: var(--radius); 
+}
+
+#resumeHeaderText{
+    color: var(--light); 
+    height: 3.2rem; 
+    overflow: hidden; 
+}
+#resumeHeaderText .fa{
+    color: var(--spark); 
+}
+
+#resumeHeaderText .spin{
+    animation: spin 4s linear infinite
+}
+
+/* !!! fixed Footer styles */
+#fixedFooter{
+    z-index: 4; 
+    overflow: hidden; 
+    height: 150px; 
+    transition-property: top; 
+    transition-duration: 150ms; 
+    border-radius: var(--radiusBottom); 
+}
+
+#fixedFooter .glow{
+    height: 142px; 
+    box-shadow: var(--leftGlow), var(--rightGlow); 
+}
+
+/* !!! Card Item Styles */
+
+.customCard1{
+    background-color: transparent; 
+    color: var(--light); 
+}
+.customCard1 .card-body{
+    padding-bottom: 0px !important; 
+}
+
+/* box-shadow/glow Styles */
+.customCard1>*::before{
+    position: absolute; 
+    width: 100%; 
+    height: 100%;
+    top: 0;  
+    z-index: 3; 
+    box-shadow: var(--leftGlow), var(--rightGlow); 
+    content: ''
+}
+
+.ruledTop::before{
+    /* sets same shadow as above, but not with an added top shadow */
+    box-shadow: var(--leftGlow), var(--rightGlow), var(--topRulerGlow) !important;
+}
+
+.rulerGlow::after{
+    position: absolute; 
+    width: 100%; 
+    height: 100%;
+    bottom: 0; 
+    z-index: 2; 
+    box-shadow: var(--rulerGlow); 
+    content: '';
+    /* bootstrap resets */
+    flex-shrink: unset;
+    margin-left: unset;
+    background-image: unset !important;
+    transition: unset;
+    transform: unset !important; 
+}
+
+.customCard1 .card-header{
+    transition: none !important; 
+    color: var(--light); 
+}
+
+.customCard1:last-child .card-header *{
+    border-radius: var(--radiusBottom) !important; 
+}
+
+@keyframes spin{
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}

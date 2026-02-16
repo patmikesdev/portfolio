@@ -1,0 +1,54 @@
+.customCard1{
+    color: var(--light); 
+    border-bottom: none; 
+    border: none;
+    position: relative; 
+    background-color: var(--semiDark); 
+}
+
+.customCard1 .card-body{
+    background-color: transparent; 
+    border: none;
+}
+
+/* Card Header Styles!! */
+
+.customCard1 .card-header{
+    position: relative; 
+    top: 0; 
+    border-bottom: none; 
+}
+
+.customCard1 .headRuler{
+    position: absolute; 
+    top: 100%; 
+}
+
+.customCard1 .ruler{
+    background: linear-gradient(var(--light) 1px, var(--dark) 12%, transparent 25%); 
+}
+
+/* CARD GLOW STYLES */
+
+.staticCardGlow{
+    position: absolute; 
+    height: 100%; 
+    width: 100%; 
+    z-index: 2;
+    box-shadow:
+        var(--cardShadow1),
+        var(--bottomGlow),
+        var(--sideGlow2),
+        var(--topGlow); 
+}
+
+
+/* EMBEDDED FORM STYLES */
+.form-check-input:checked {
+    background-color: var(--spark) !important;
+    border-color: var(--spark) !important;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.18rem #f8d665a4 !important;
+}

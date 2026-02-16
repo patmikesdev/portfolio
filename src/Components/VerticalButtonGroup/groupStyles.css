@@ -1,0 +1,32 @@
+.verticalGroup a{
+    background-color: var(--semiDark); 
+    color: white; 
+    border: none;
+    text-decoration: none !important; 
+    /* redid with anime instead of CSS transition, was giving blurry repaints? */
+    /* transition-property: transform;  */
+    /* transition-duration: 500ms;  */
+}
+
+.verticalGroup a.disabled{
+    color: var(--medium)
+}
+
+.verticalGroup a:not(:last-child){
+    border-bottom: 2px solid var(--palleteGray); 
+}
+.verticalGroup a:first-child{
+    border-radius: 8px 8px 0 0;  
+}
+.verticalGroup a:last-child{
+    border-radius: 0 0 8px 8px;  
+}
+
+.verticalGroup a:not(.disabled):hover{
+    z-index: 20; 
+    color: var(--spark); 
+    cursor: pointer;
+    /* transform: scale(1.1) translateX(5px);  */
+    border: 1px solid var(--spark); 
+    border-radius: 8px; 
+}

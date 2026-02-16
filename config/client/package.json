@@ -1,0 +1,6 @@
+{
+  "name": "Create React App files",
+  "version": "1.0.0",
+  "description": "W/o a type field in package.json, ALL FILES CONTAINED WITHIN WILL BEINTERPRETED AS CJS.",
+  "reason": "Necessary since I have  type: module set in root package.json"
+}

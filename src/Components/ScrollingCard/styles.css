@@ -1,0 +1,83 @@
+.customCard0{
+    color: var(--light); 
+    border-bottom: none; 
+    border: none;
+    position: relative; 
+    background-color: transparent; 
+}
+
+.customCard0 .card-body{
+    background-color: var(--semiDark); 
+    border: none;
+}
+
+.customCard0 ul, .resumeFont1{
+    font-family:  'Avenir Next', 'Kufi', 'Rubik', 'Libre', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+}
+
+/* this was useful for positioning images inside of a scrolling card */
+/* idea was to let adjacent text content determine the height of the row, then scale image to fit */
+/* needs columns to be position-relative to do it though,  */
+.customCard0 .row>*{
+    position: relative; 
+}
+
+/* Card Header Styles!! */
+
+.customCard0 .card-header{
+    position: sticky; 
+    top: 0; 
+    border-bottom: none; 
+    background-color: var(--semiDark); 
+}
+
+.customCard0 .headRuler, .customCard0 .topShadow{
+    position: absolute; 
+    top: 100%; 
+}
+
+.customCard0 .ruler{
+    background: linear-gradient(var(--light) 1px, var(--dark) 12%, transparent 25%); 
+}
+.customCard0.scrolling .ruler.scrollShadow{
+    background: linear-gradient(var(--light) 1px, var(--dark) 12%, transparent); 
+}
+
+/* CARD GLOW STYLES */
+
+.customCard0 .bodyGlow{
+    /* box-shadow: inset 10px 4px 4px -8px var(--light); */
+    /* box-shadow: var(--cardGlow1), var(--cardGlow2); */
+    box-shadow: var(--sideGlow); 
+}
+
+.customCard0 .headerGlow{
+    /* box-shadow: inset 4px 17px 6px -14px var(--light),
+    inset 10px 4px 4px -8px var(--light); */
+    /* box-shadow: var(--cardGlow1), var(--cardGlow2); */
+    box-shadow: var(--topGlow), var(--sideGlow);
+}
+
+.customCard0 .footerGlow{
+     /* box-shadow: inset 4px -17px 6px -14px var(--light),
+     inset 10px -4px 4px -8px var(--light); */
+     /* box-shadow: var(--cardGlow3), var(--cardGlow4); */
+     box-shadow: var(--bottomGlow), var(--sideGlow);
+}
+
+.layer1Shadow, .scrollLayer2 .customCard0{
+    box-shadow: 
+        7px 7px 10px var(--semiDark),
+        -7px 0px 6px -2px var(--semiDark);
+}
+
+
+/* EMBEDDED FORM STYLES */
+.form-check-input:checked {
+    background-color: var(--spark) !important;
+    border-color: var(--spark) !important;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.18rem #f8d665a4 !important;
+}
