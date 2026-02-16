@@ -43,8 +43,8 @@ pids
 # .env.production.local
 
 # MongoDB
-# data/
-# *.pem
+server/API/database/.mongo/
+server/API/database/utils/.daemonPID.txt
 
 # Temporary files
 # *.tmp

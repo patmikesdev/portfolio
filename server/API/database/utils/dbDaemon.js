@@ -17,7 +17,7 @@ const logCount = readdirSync(resolveDB('mongodLogs')).length;
 let subProcess;
 let pidPath = resolveDB('utils/.daemonPID.txt');
 if (!existsSync(pidPath)) {
-    execSync(`touch ${pidPath}`);
+    writeFileSync(pidPath, '');
 }
 
 export function trackDaemon(pid, startedByServer = false) {
@@ -75,7 +75,7 @@ export function spawnDaemon(startedByServer = false) {
         subProcess = spawn(
             `${config.mongodPath}`,
             [
-                `--dbpath ${config.dbPath}`,
+                `--dbpath "${config.dbPath}"`,
                 `--bind_ip ${config.dbHost}`,
                 `--port ${config.dbPort}`,
                 `--directoryperdb`,
@@ -120,7 +120,7 @@ export function clearLogs() {
         return;
     }
     logger(`${chalk.keyword('mediumorchid').bold("Deleting all mongod log files")}`)
-    execSync(`rm ${resolveDB('mongodLogs/*')}`);
+    execSync(`rm "${resolveDB('mongodLogs')}"/*`);
 }
 
 //SWITCHED TO USING A GENERAL PURPOSE DB MANAGER SCRIPT WITH INQUIRER, THIS WAS ORIGINAL VERSION

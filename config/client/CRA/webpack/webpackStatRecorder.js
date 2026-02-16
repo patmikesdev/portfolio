@@ -9,7 +9,7 @@ module.exports = async function logStats(statsData, logPath, printBundleTrace) {
         .catch(e => {
             if (e.code === 'ENOENT') {
                 //sometimes build/devBuild/ may not exist, bfj doesn't know how to deal with it ... -_-
-                fs.mkdirSync(path.dirname(logPath))
+                fs.mkdirSync(path.dirname(logPath), { recursive: true })
                 return bfj.write(logPath, customOutput, { space: 4 })
             }
     })
