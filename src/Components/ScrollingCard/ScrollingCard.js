@@ -64,8 +64,8 @@ export function ScrollingCard(props) {
 
     useLayoutEffect(() => {
         //simplest solution was to run this check on every render
-        if (!card.current) return; 
-        if (!boundingRect || boundingRect.height !== card.current.getBoundingClientRect().height) resize(); 
+        if (!card.current) return;
+        if (!boundingRect || boundingRect.height !== card.current.getBoundingClientRect().height) resize();
         else if (boundingRect.width !== card.current.getBoundingClientRect().width) resize();
     })
     

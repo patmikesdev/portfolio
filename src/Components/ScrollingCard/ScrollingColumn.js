@@ -13,15 +13,26 @@ export default function ScrollingColumn({ headSize = 52, children }) {
     //     anime.set(layer2.current, { scrollTop: headSize })
     // }, [])
 
+    //RAF-batched wheel handler: accumulates deltas and applies once per frame
+    //replaces anime.js for wheel scrolling to avoid animation stacking conflicts
+    const pendingDelta = useRef(0)
+    const frameId = useRef(null)
+
     const wheeler = useCallback(e => {
-        //both manually setting scrollTop and using scrollBy, even with behavior: smooth were too jerky
-        anime({
-            targets: [layer0.current, layer1.current, layer2.current],
-            scrollTop: {
-                value: `+=${e.deltaY}`
-            },
-            easing: 'easeOutQuart',
-        })
+        //prevent wheel event from also scrolling the parent mainBox container
+        e.preventDefault()
+        pendingDelta.current += e.deltaY
+        if (!frameId.current) {
+            frameId.current = requestAnimationFrame(() => {
+                frameId.current = null
+                const delta = pendingDelta.current
+                pendingDelta.current = 0
+                const layers = [layer0.current, layer1.current, layer2.current]
+                for (const l of layers) {
+                    if (l) l.scrollTop += delta
+                }
+            })
+        }
     }, [])
 
     const scroller = useCallback(throttle(e => {
@@ -47,14 +58,22 @@ export default function ScrollingColumn({ headSize = 52, children }) {
         })
     }, [])
 
+    //attach wheel listener directly to DOM with passive:false to guarantee preventDefault works
+    const wheelContainer = useRef(null)
     useEffect(() => {
-        wrapper.current.addEventListener('scrollToMe', scrollToMe); 
+        const el = wheelContainer.current
+        el.addEventListener('wheel', wheeler, { passive: false })
+        return () => el.removeEventListener('wheel', wheeler)
+    }, [wheeler])
+
+    useEffect(() => {
+        wrapper.current.addEventListener('scrollToMe', scrollToMe);
         return ()=> wrapper.current && wrapper.current.removeEventListener('scrollToMe', scrollToMe)
     }, [scrollToMe])
 
     return (
         <div ref={wrapper} className="position-relative h-100" /*needed for taking proper width of col*/>
-            <div  className="position-absolute px-3 w-100 h-100" onWheelCapture={wheeler} >
+            <div ref={wheelContainer} className="position-absolute px-3 w-100 h-100" >
                 <div ref={layer0} style={{ opacity: 0, zIndex: 3, overflow: 'hidden' }} className="scrollLayer0 px-3 position-relative h-100 roundedTop" >
                     {children}
                     <div className="spacer0 w-100 position-relative" style={{ height: '100%', }}></div>
