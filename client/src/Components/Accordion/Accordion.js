@@ -95,7 +95,7 @@ export default function Accordion({ maxHeight, ReusableImg, items, w0, h0, scale
                 style={{
                     maxHeight: maxHeight, overflowY: 'scroll', overflowX: 'hidden', /*setting style in lazy.css wasn't catching this as scrolling parent */
                 }}>
-                <div className="topGlow position-fixed glow" style={{ width: `${boundary ? boundary.width : 0}px` }}></div>
+                <div className="topGlow position-sticky glow" style={{ top: 0, marginBottom: '-3.2rem', width: `${boundary ? boundary.width : 0}px` }}></div>
                 <div id="fixedHeader" className="position-fixed" style={{ display: scrollingTop ? 'block' : 'none', width: `${boundary ? boundary.width : 0}px` }} >
                     <canvas id="accordionTopCanvas" ref={canvasTop} className={`position-relative backdrop`} ></canvas>
                     <div id="resumeHeaderText" className={`position-absolute top-0 w-100 clickable`} onClick={topCanvasClicked}>
