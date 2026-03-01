@@ -1,12 +1,16 @@
 import { Container, Row, Col } from 'react-bootstrap'
 import { ScrollingCard, ScrollingColumn } from '#Components/ScrollingCard'
+import Spinner from "#Components/Spinner"
+import Divider from "#Components/Divider"
 
 function ComingSoon() {
     return (
         <div className="text-center py-5">
-            <i className="fa fa-tools fa-3x mb-3" style={{ color: 'var(--spark)' }}></i>
+            {/* <i className="fa fa-tools fa-3x mb-3" style={{ color: 'var(--spark)' }}></i> */}
             <h3>Coming Soon</h3>
-            <p className="text-muted">Projects are currently being assembled. Check back later!</p>
+            <p className="">Projects are currently being assembled. Check back later!</p>
+            <Divider classes="my-5" icon="tools" size="1"/>
+            <Spinner options={{ lineWidth: 3, petals: 9, tailLength: 'short', radius: 50, persist: true, counterSpin: true }} />
         </div>
     )
 }

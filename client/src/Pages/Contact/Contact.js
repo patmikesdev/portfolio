@@ -1,91 +1,41 @@
+// Original form-based contact page preserved in WideContact.js and MobileContact.js
+import { Container, Row, Col } from 'react-bootstrap'
+import Card from '#Components/Card'
 import useLayout from '#Context/Layout'
-import useModal from '#Context/Modal'
-import useControlledInput from '#Hooks/InputControl'
-import WideContact from './WideContact.js'
-import MobileContact from './MobileContact.js'
-import {useCallback, useRef, useState} from 'react'
 import './styles.css'
+
+const header = {
+    headText: 'Get In Touch',
+    icon: 'comments',
+    w0: 39,
+    h0: 50,
+}
 
 export default function Contact() {
     const { platform } = useLayout();
-    const { setModalProps } = useModal();
-    const form = useRef(null)
-    let [nameProps, resetName] = useControlledInput('');
-    let [emailProps, resetEmail] = useControlledInput('');
-    let [messageProps, resetMessage] = useControlledInput('');
-    const [attachments, setAttachments] = useState([]); 
-    const fileUpload = useRef(null)
+    const colProps = platform === 'mobile'
+        ? { xs: { span: 10, offset: 1 } }
+        : { xs: { span: 6, offset: 3 }, lg: { span: 4, offset: 4 } }
 
-    const submitHandler = useCallback(e => {
-        let error = null; 
-        e.preventDefault();
-        e.stopPropagation();
-        let formData = new FormData(form.current);
-        fetch('/api/message/send', {
-            method: 'POST',
-            // headers: new Headers({ 'Content-Type': 'multipart/form-data'}),  //also needed boundary condition to work properly, just let defaults do the work
-            body: formData
-        })
-            .then(r => {
-                if (!r.ok) error = { status: r.status }; 
-                let type = r.headers.get("Content-Type").split(';')[0] //header also had charset info I don't care about
-                if (type === 'application/json') return r.json()
-                else throw new Error(`Got unexpected Content-Type: ${type}, status: ${r.status}`)
-            })
-            .then(r => {
-                if (error) {
-                    throw new Error(r.msg)
-                }
-                else {
-                    //success modal
-                    let content = []; //needs to be an array so JSX can map over it with expression, no statement
-                    for (let [field, value] of Object.entries(r)){
-                        content.push({field, value})
-                    }
-                    setModalProps({
-                        showing: true,
-                        bodyType: 'messageSuccess',
-                        size: '',
-                        dialogClassName: 'contactModal',
-                        customContent: content, 
-                        callback: () => {
-                            resetName(); 
-                            resetEmail(); 
-                            resetMessage();
-                            resetFiles(); 
-                        }
-                    })
-                }
-            })
-            .catch(e => {
-                //failure modal will go here
-            })
-    }, [])
-
-    const resetFiles = useCallback(() => {
-        fileUpload.current.files = (new DataTransfer()).files;
-        setAttachments([])
-    }, [])
-
-    const uploadTrigger = useCallback(e => {
-        if (attachments.length === 0) fileUpload.current.dispatchEvent(new MouseEvent('click', { detail: 0, bubbles: true }))
-        else resetFiles(); 
-    }, [attachments, resetFiles])
-
-    const attach = useCallback(e => {
-        let files = []
-        for (let f of fileUpload.current.files) {
-            files.push(f)
-        }
-        setAttachments(files)
-    }, [])
-
-    const props2pass = {form, nameProps, emailProps, messageProps, attachments, fileUpload, submitHandler, uploadTrigger, attach }
-    
-    if (platform === 'desktop') {
-        return <WideContact {...props2pass}></WideContact>
-    }
-    else /*if (platform === 'mobile')*/ {
-        return <MobileContact {...props2pass} ></MobileContact>
-    }
+    return (
+        <Container fluid className="h-100">
+            <Row className="h-100">
+                <Col {...colProps} className="pt-5">
+                    <Card header={header} classString="mb-5">
+                        <div className="w-100 text-center rocky py-4">
+                            <i className="fa fa-envelope fa-3x mb-3" style={{ color: 'var(--spark)' }}></i>
+                            <h4 style={{ color: 'var(--light)' }}>Want to get in touch?</h4>
+                            <p style={{ color: 'var(--light)' }}>Send me an email and I'll get back to you.</p>
+                            <a href="mailto:patmikesdev@gmail.com"
+                                className="btn btn-outline-light rocky mt-2 px-4 py-2"
+                            >
+                                <i className="fa fa-paper-plane me-2 spark"></i>
+                                <span className="d-inline-block mt-1">patmikesdev@gmail.com</span>
+                            </a>
+                        </div>
+                    </Card>
+                </Col>
+            </Row>
+        </Container>
+    )
 }
