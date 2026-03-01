@@ -28,9 +28,9 @@ export default function AppNav() {
             <Nav className="align-self-center d-lg-none d-xl-block">
                 <div className="d-flex flex-column ms-3 rocky" style={{ color: 'var(--light)'}}>
                     <p className="m-0 fs-5">Patrick Mikes,</p>
-                    <p className="m-0 fs-5">pmikes@gmail.com</p>
+                    <p className="m-0 fs-5">patmikesdev@gmail.com</p>
                     <p className="m-0 d-none fs-6">Patrick Mikes,</p>
-                    <p className="m-0 d-none fs-6">pmikes@gmail.com</p>
+                    <p className="m-0 d-none fs-6">patmikesdev@gmail.com</p>
                 </div>
             </Nav>
             <Nav className="ms-auto me-2 d-none d-lg-flex wideNav align-self-center rocky" style={{borderBottom: '1px solid var(--medium)'}}>
