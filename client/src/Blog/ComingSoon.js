@@ -10,7 +10,7 @@ const header = {
 
 export default function ComingSoon() {
     return (
-        <Card header={header} classString="h-100">
+        <Card header={header} classString="">
             <div className="w-100">
                 <div>
                     <Spinner options={{ lineWidth: 3, petals: 9, tailLength: 'short', radius: 50, persist: true, counterSpin: true }} />

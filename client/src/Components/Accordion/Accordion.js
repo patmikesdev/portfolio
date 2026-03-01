@@ -91,11 +91,11 @@ export default function Accordion({ maxHeight, ReusableImg, items, w0, h0, scale
     return (
         <div className="h-100 position-relative d-flex flex-column" /*Needed for getting proper width when accordion set to position absolute */>
             <div className="spacer" style={{height: offset, flexShrink: 1}}></div>
+            <div className="topGlow glow rounded" style={{ position: 'relative', marginBottom: '-3.2rem', zIndex: 5, pointerEvents: 'none', flexShrink: 0, width: `${boundary ? boundary.width : 0}px` }}></div>
             <div ref={accordion} className='accordion' id={id}
                 style={{
                     maxHeight: maxHeight, overflowY: 'scroll', overflowX: 'hidden', /*setting style in lazy.css wasn't catching this as scrolling parent */
                 }}>
-                <div className="topGlow position-sticky glow" style={{ top: 0, marginBottom: '-3.2rem', width: `${boundary ? boundary.width : 0}px` }}></div>
                 <div id="fixedHeader" className="position-fixed" style={{ display: scrollingTop ? 'block' : 'none', width: `${boundary ? boundary.width : 0}px` }} >
                     <canvas id="accordionTopCanvas" ref={canvasTop} className={`position-relative backdrop`} ></canvas>
                     <div id="resumeHeaderText" className={`position-absolute top-0 w-100 clickable`} onClick={topCanvasClicked}>
