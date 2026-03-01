@@ -16,7 +16,7 @@ export default function AppNav() {
 
     //in each LinkContainer, couldn't just apply active as part of className, wasn't getting handled properly by React-router, made into a react prop 'active' instead
     return (
-        <Navbar variant="dark" className={`ps-3 ${platform !== 'desktop' && 'shadow'}`} style={{ height: '13vh', position:'fixed', top: 0, width: '100vw', zIndex: 1020 }}>
+        <Navbar variant="dark" className={`ps-3 ${platform !== 'desktop' && 'shadow'}`} style={{ height: '13dvh', position:'fixed', top: 0, width: '100vw', zIndex: 1020 }}>
             <Nav  className="align-self-center">
                 <LinkContainer to="/" className="d-flex" disabled={page === '/'} active={page === '/'}>
                     <Nav.Link id="homeLink" style={{ color: 'var(--lightish)', textDecoration: 'none' }}>

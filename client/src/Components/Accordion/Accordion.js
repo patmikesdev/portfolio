@@ -10,7 +10,7 @@ import { throttle } from 'lodash'
 //also ran into problem with trying to use position-sticky - scrolling caused jittering and constant redrawing of canvases in mobile emulators, used position-fixed instead with show/hiding
 
 export default function Accordion({ maxHeight, ReusableImg, items, w0, h0, scale, id, offset, startingHeight }) {
-    if(!offset) offset = '0vh'
+    if(!offset) offset = '0dvh'
     const { drawWhenLoaded } = ReusableImg
     //general state
     const accordion = useRef(null);

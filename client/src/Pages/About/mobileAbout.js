@@ -70,7 +70,7 @@ export default function MobileAbout({ fadedIn, setFadedIn }) {
 
     return (
         <Container className="px-0 h-100 position-relative" fluid style={{}}>
-            <Row className="" style={{ marginLeft: '13vw', marginRight: '7vw', paddingTop: '3vh' }}>
+            <Row className="" style={{ marginLeft: '13vw', marginRight: '7vw', paddingTop: '3dvh' }}>
                 <Col className="p-3" >
                     <div ref={quote}
                         style={
@@ -82,7 +82,7 @@ export default function MobileAbout({ fadedIn, setFadedIn }) {
                     </div>
                 </Col>
             </Row>
-            <div className="d-flex justify-content-between position-relative" style={{ marginLeft: '13vw', marginRight: '7vw', marginTop: '6vh', zIndex: fadedIn ? 0 : 2 }}>
+            <div className="d-flex justify-content-between position-relative" style={{ marginLeft: '13vw', marginRight: '7vw', marginTop: '6dvh', zIndex: fadedIn ? 0 : 2 }}>
                 <div>
                     <Spinner options={spinnerOptions}></Spinner>
                 </div>
@@ -91,10 +91,10 @@ export default function MobileAbout({ fadedIn, setFadedIn }) {
                     <span className="d-inline-block fst-italic">In Search of Lost Time</span>
                 </div>
             </div>
-            <div ref={accordion} className={`position-absolute w-100 h-100 top-0`} style={{ padding: '5vh 10vw 2vh', zIndex: 1, opacity: fadedIn ? 1 : 0 }}>
+            <div ref={accordion} className={`position-absolute w-100 h-100 top-0`} style={{ padding: '5dvh 10vw 2dvh', zIndex: 1, opacity: fadedIn ? 1 : 0 }}>
                 {/* rocks */}
                 {/* <Accordion ReusableImg={bookImg} w0={350} h0={250} scale={0.32} items={sections} maxHeight='77vh' offset='42vh'></Accordion> */}
-                <Accordion ReusableImg={aboutAccordionImg} w0={0} h0={350} scale={0.5} items={sections} maxHeight='80vh' offset='45vh' startingHeight={32}></Accordion>
+                <Accordion ReusableImg={aboutAccordionImg} w0={0} h0={350} scale={0.5} items={sections} maxHeight='80dvh' offset='45dvh' startingHeight={32}></Accordion>
             </div>
         </Container>
     )

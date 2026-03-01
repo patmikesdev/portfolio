@@ -22,7 +22,7 @@ export default function SuperStructure() {
         <>
             <Navbar></Navbar>
             <Background></Background>
-            <main ref={mainBox} id='mainBox' className="p-sm-5 p-lg-0" style={{ position: 'relative', top: '13vh', width: '100vw', height: '87vh', overflow: 'auto' }}>
+            <main ref={mainBox} id='mainBox' className="p-sm-5 p-lg-0" style={{ position: 'relative', top: '13dvh', width: '100vw', height: '87dvh', overflow: 'auto' }}>
                 {/* {mounted ? old version*/}
                 <Boundary fb={<Fallback></Fallback>} {...{ status, error }}>
                     <Outlet></Outlet>
@@ -34,7 +34,7 @@ export default function SuperStructure() {
 
 function Fallback() {
     return (
-        <div className="d-flex justify-content-center align-items-center" style={{ height: '87vh', width: '100vw', position: 'fixed', top: '13vh' }}>
+        <div className="d-flex justify-content-center align-items-center" style={{ height: '87dvh', width: '100vw', position: 'fixed', top: '13dvh' }}>
             <Spinner options={{ lineWidth: 3, petals: 9, tailLength: 'short', radius: 50, persist: true, counterSpin: true, }}></Spinner>
         </div>
     )

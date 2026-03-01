@@ -39,12 +39,12 @@ export default function Background() {
 
     return (
         <>
-            <div id="backdrop" style={{ height: '100vh', width: '100vw', position: 'fixed', top: 0,
+            <div id="backdrop" style={{ height: '100dvh', width: '100vw', position: 'fixed', top: 0,
                 zIndex: -4, background: `url(${bgURL}) top left/100% 100% no-repeat`
             }} >
             </div>
-            <canvas ref={bgImages} id="bgImg" style={{ height: '87vh', width: '100vw', position: 'fixed', top: '13vh', zIndex: -3 }}></canvas>
-            <canvas  ref={filigree}  style={{ height: '87vh', width: '100vw', position: 'fixed', top: '13vh', zIndex: -2 }}></canvas>
+            <canvas ref={bgImages} id="bgImg" style={{ height: '87dvh', width: '100vw', position: 'fixed', top: '13dvh', zIndex: -3 }}></canvas>
+            <canvas  ref={filigree}  style={{ height: '87dvh', width: '100vw', position: 'fixed', top: '13dvh', zIndex: -2 }}></canvas>
         </>
     )
 }
