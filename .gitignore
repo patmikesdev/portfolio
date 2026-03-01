@@ -3,15 +3,14 @@ node_modules/
 /.pnp
 .pnp.js
 
-# Environment variables
-.env
+# Environment variables (local overrides only — base .env files are tracked)
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 
 # Build outputs
-/build
+client/build/
 /dist
 /out
 
@@ -19,7 +18,6 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-logs
 *.log
 
 # Runtime data
@@ -31,29 +29,8 @@ pids
 # Testing
 /coverage
 
-# IDE specific files
+# IDE / OS
 .DS_Store
-# .idea/
-# .vscode/
-# *.swp
-# *.swo
-# .env.local
-# .env.development.local
-# .env.test.local
-# .env.production.local
-
-# MongoDB
-server/API/database/.mongo/
-server/API/database/utils/.daemonPID.txt
-
-# Temporary files
-# *.tmp
-# *.temp
-# .cache/
-
-# Production bundle
-# /client/build
-# /client/dist
 
 # Optional npm cache directory
 .npm

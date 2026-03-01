@@ -1,0 +1,40 @@
+{
+  "name": "portfolio-server",
+  "version": "4.0.0",
+  "description": "Patrick Mikes Developer Portfolio - API Server",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "NODE_ENV=development nodemon index.js",
+    "start": "node index.js"
+  },
+  "imports": {
+    "#config": "./config.js",
+    "#logger": "./utils/logger.js",
+    "#mongooseConnect": "./database/connection.js",
+    "#Article": "./models/article.js",
+    "#ArticleController": "./controllers/articleController.js",
+    "#ArticleRouter": "./routes/articleRouter.js",
+    "#Message": "./models/message.js",
+    "#MessageRouter": "./routes/messageRouter.js",
+    "#MessageController": "./controllers/messageController.js",
+    "#Performance": "./models/performance.js",
+    "#PerformanceController": "./controllers/performanceController.js",
+    "#PerformanceRouter": "./routes/performanceRouter.js"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^10.0.0",
+    "dotenv-expand": "^5.1.0",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mongoose": "^8.3.2",
+    "morgan": "^1.10.0",
+    "multiparty": "^4.2.3",
+    "source-map-support": "^0.5.21"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.3"
+  }
+}

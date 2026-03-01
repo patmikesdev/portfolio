@@ -1,0 +1,5 @@
+{
+  "watch": ["."],
+  "ignore": ["database/seed/dumps/"],
+  "delay": 1700
+}
