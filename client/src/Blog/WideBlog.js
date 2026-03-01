@@ -42,8 +42,8 @@ export default function WideBlog({ children }) {
 
     return (
         <Container fluid className="h-100">
-            <Row className="h-100 px-3 blogRow" >
-                <Col xs="3" className="d-flex flex-column pe-3 pe-xl-5" style={{ height: '87vh' }} >
+            <Row className="px-2 px-lg-3 px-xl-4 blogRow" style={{ height: '87vh' }} >
+                <Col xs="4" xl="3" className="d-flex flex-column h-100 pe-2 pe-xl-3" >
                     <Card {...searchCard}>
                         <Form ref={blogSearchFormRef} method="POST" id='contactForm' className="w-100" onSubmit={submitSearch}>
                             <Group controlId='blogSearch' className="mb-3">
@@ -90,7 +90,7 @@ export default function WideBlog({ children }) {
                     </div>
 
                 </Col>
-                <Col xs={{ span: 9 }} style={{}} className="">
+                <Col xs={{ span: 8 }} xl={{ span: 9 }} className="h-100 ps-2 ps-l-4 ps-xl-5 pb-4">
                     {children}
                 </Col>
             </Row>
